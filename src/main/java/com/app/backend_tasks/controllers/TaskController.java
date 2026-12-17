@@ -40,7 +40,7 @@ public class TaskController {
     }
 
     @PutMapping("/{taskId}")
-    public ResponseEntity<TaskResponse> updateTask(@PathVariable Long taskId, TaskRequest request) {
+    public ResponseEntity<TaskResponse> updateTask(@PathVariable Long taskId, @RequestBody TaskRequest request) {
         TaskResponse response = this.taskService.updateTask(taskId, request);
         if (response != null) {
             return ResponseEntity.ok(response);
@@ -56,6 +56,16 @@ public class TaskController {
             return ResponseEntity.notFound().build();
         } else {
             return ResponseEntity.noContent().build();
+        }
+    }
+
+    @GetMapping("/{taskId}")
+    public ResponseEntity<TaskResponse> findTask(@PathVariable Long taskId) {
+        TaskResponse response = this.taskService.findTask(taskId);
+        if (response != null) {
+            return ResponseEntity.ok(response);
+        } else {
+            return ResponseEntity.notFound().build();
         }
     }
 }
