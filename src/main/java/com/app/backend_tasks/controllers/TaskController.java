@@ -39,7 +39,7 @@ public class TaskController {
         return ResponseEntity.ok(response);
     }
 
-    @PutMapping("/{id}")
+    @PutMapping("/{taskId}")
     public ResponseEntity<TaskResponse> updateTask(@PathVariable Long taskId, TaskRequest request) {
         TaskResponse response = this.taskService.updateTask(taskId, request);
         if (response != null) {
@@ -49,7 +49,7 @@ public class TaskController {
         }
     }
 
-    @DeleteMapping("/{id}")
+    @DeleteMapping("/{taskId}")
     public ResponseEntity<Void> deleteTask(@PathVariable Long taskId) {
         boolean response = this.taskService.deleteTask(taskId);
         if (!response) {

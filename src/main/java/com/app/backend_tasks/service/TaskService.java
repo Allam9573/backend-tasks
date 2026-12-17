@@ -17,5 +17,4 @@ public interface TaskService {
 
     TaskResponse findTask(Long id);
 
-
 }

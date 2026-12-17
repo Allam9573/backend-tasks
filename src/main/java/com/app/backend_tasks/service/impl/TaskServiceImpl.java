@@ -23,7 +23,7 @@ public class TaskServiceImpl implements TaskService {
     public TaskResponse createTask(TaskRequest request) {
         Task task = new Task();
         task.setTitle(request.getTitle());
-        task.setDescripcion(request.getDescripcion());
+        task.setDescripcion(request.getDescription());
         task.setCompleted(false);
         Task taskSaved = this.taskRepository.save(task);
         return convertToResponse(taskSaved);
@@ -39,7 +39,7 @@ public class TaskServiceImpl implements TaskService {
         Task task = this.taskRepository.findById(id).orElse(null);
         if (task != null) {
             task.setTitle(request.getTitle());
-            task.setDescripcion(request.getDescripcion());
+            task.setDescripcion(request.getDescription());
             Task taskUpdated = this.taskRepository.save(task);
             return convertToResponse(taskUpdated);
         } else {
